@@ -1,0 +1,6 @@
+{
+  "name": "New Raj Sanitation",
+  "description": "Sanitaryware, bathroom fittings, plumbing materials, and drainage infrastructure supplier in Mumbai, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

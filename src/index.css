@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent-sky: #e7f2ff;
+  --color-on-accent-sky: #003351;
+  --color-accent-blue: #006398;
+  --color-on-accent-blue: #ffffff;
+  --color-whatsapp: #15803d;
+  --color-on-whatsapp: #ffffff;
+
+  --color-light-primary: #00173b;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #0f2c59;
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: #515f74;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #d5e3fc;
+  --color-light-on-secondary-container: #1a283b;
+  --color-light-tertiary: #001a2d;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #cce5ff;
+  --color-light-on-tertiary-container: #003351;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #ffffff;
+  --color-light-on-background: #1a1b1f;
+  --color-light-surface: #ffffff;
+  --color-light-surface-dim: #e9e7ec;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f8fafc;
+  --color-light-surface-container: #f1f5f9;
+  --color-light-surface-container-high: #e2e8f0;
+  --color-light-surface-container-highest: #cbd5e1;
+  --color-light-on-surface: #1a1b1f;
+  --color-light-surface-variant: #e0e2ec;
+  --color-light-on-surface-variant: #44474f;
+  --color-light-outline: #747780;
+  --color-light-outline-variant: #cbd5e1;
+  --color-light-inverse-surface: #1e293b;
+  --color-light-inverse-on-surface: #f8fafc;
+  --color-light-inverse-primary: #aec7fd;
+
+  --font-display: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-display-lg: 2.75rem;
+  --text-display-lg--line-height: 3.25rem;
+  --text-display-lg--letter-spacing: -0.03125rem;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 1.875rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.015625rem;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.125rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.015625rem;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 1.625rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: -0.0125rem;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--letter-spacing: -0.009375rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.625rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.00625rem;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.015625rem;
+  --text-label-md--font-weight: 500;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-light-on-background);
+    background-color: var(--color-light-background);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
