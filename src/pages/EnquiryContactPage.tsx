@@ -28,8 +28,9 @@ interface EnquiryContactPageProps {
 const STORAGE_KEY = 'nrs_recent_enquiries';
 
 function loadRecentEnquiries(): SubmittedEnquiry[] {
+  if (typeof window === 'undefined') return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.slice(0, 5) : [];

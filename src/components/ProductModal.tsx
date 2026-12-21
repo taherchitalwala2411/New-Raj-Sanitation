@@ -62,7 +62,7 @@ export function ProductModal({ product, onClose, onEnquire }: ProductModalProps)
         <div className="overflow-y-auto flex-1">
           <ProductMedia
             src={product.imageUrl}
-            alt={product.name}
+            alt={product.imageAlt}
             category={product.category}
             objectPosition={product.imagePosition}
             aspectClassName="aspect-[16/9]"

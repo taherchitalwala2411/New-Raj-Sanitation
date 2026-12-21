@@ -27,6 +27,7 @@ export interface ProductItem {
   displayBrand?: string;
   shortCategory?: string;
   imageUrl: string;
+  imageAlt: string;
   imagePosition?: string;
   description: string;
   featured?: boolean;
@@ -145,30 +146,36 @@ export const BRANDS: BrandInfo[] = [
 
 export const CATALOGUE_BRANDS: string[] = [ALL_BRANDS_LABEL, ...BRANDS.map((b) => b.name)];
 
-const CATEGORY_IMAGES: Record<CategoryKey, { url: string; position?: string }> = {
+const CATEGORY_IMAGES: Record<CategoryKey, { url: string; position?: string; alt: string }> = {
   'Pipes & Pipe Fittings': {
-    url: '/src/assets/images/pipes_cpvc_fittings_1797751064746.jpg',
+    url: '/src/assets/images/real_pipes_cpvc_site_1797825710341.jpg',
     position: 'center center',
+    alt: 'Rows of cream CPVC and white uPVC plumbing pipes with elbow and tee fittings organised in wooden storage racks inside a Mumbai sanitation supply shop',
   },
   Sanitaryware: {
-    url: '/src/assets/images/ceramic_wash_basin_1797751064411.jpg',
+    url: '/src/assets/images/real_sanitaryware_showroom_1797825709747.jpg',
     position: 'center center',
+    alt: 'White ceramic wash basin installed on a speckled granite bathroom counter beside a wall mirror and frosted apartment window in Mumbai',
   },
   'Bathroom Fittings & Accessories': {
-    url: '/src/assets/images/bathroom_faucets_taps_1797751064947.jpg',
+    url: '/src/assets/images/real_bathroom_fittings_installed_1797825711827.jpg',
     position: 'center center',
+    alt: 'Polished chrome wall mixer faucet, pillar tap, and handheld shower head mounted on light beige matte tiles inside a real home bathroom',
   },
   'Drainage & Infrastructure Products': {
-    url: '/src/assets/images/rcc_hume_drainage_1797751066673.jpg',
+    url: '/src/assets/images/real_drainage_rcc_yard_1797825710450.jpg',
     position: 'center center',
+    alt: 'Heavy reinforced concrete RCC Hume drainage pipes stacked beside round cast-iron sewer manhole covers at an outdoor construction supply yard in Mumbai',
   },
   'Kitchen Products': {
-    url: '/src/assets/images/stainless_steel_sink_1797751066945.jpg',
-    position: 'center 76%',
+    url: '/src/assets/images/real_kitchen_sink_installed_1797825713470.jpg',
+    position: 'center center',
+    alt: 'Brushed stainless steel double-bowl kitchen sink with drainboard and tall gooseneck mixer tap installed on a granite counter by a bright kitchen window',
   },
   'Industrial & Plumbing Materials': {
-    url: '/src/assets/images/industrial_gi_valves_1797751065871.jpg',
+    url: '/src/assets/images/real_industrial_gi_godown_1797825713085.jpg',
     position: 'center center',
+    alt: 'Threaded galvanised iron GI pipes, heavy brass gate valves, steel flanges, and rubber-lined pipe clamps laid out on a wooden counter inside a hardware shop',
   },
 };
 
@@ -179,6 +186,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Pipes & Pipe Fittings',
     brand: 'Prince',
     imageUrl: CATEGORY_IMAGES['Pipes & Pipe Fittings'].url,
+    imageAlt:
+      'Prince rigid PVC drainage pipes, bends, and couplers stacked in wooden racks inside a Mumbai plumbing supply shop',
     imagePosition: CATEGORY_IMAGES['Pipes & Pipe Fittings'].position,
     description:
       'Rigid PVC pipes, bends, tees, and couplers for soil, waste, and rainwater drainage lines.',
@@ -190,6 +199,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     brand: 'Astral',
     shortCategory: 'Pipes & Fittings',
     imageUrl: CATEGORY_IMAGES['Pipes & Pipe Fittings'].url,
+    imageAlt:
+      'Cream Astral CPVC hot and cold water pipes with solvent-weld elbow and tee fittings organised on wooden racks',
     imagePosition: CATEGORY_IMAGES['Pipes & Pipe Fittings'].position,
     description:
       'Hot and cold water supply piping and solvent-weld fittings for residential and commercial plumbing.',
@@ -203,6 +214,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Pipes & Pipe Fittings',
     brand: 'Astral',
     imageUrl: CATEGORY_IMAGES['Pipes & Pipe Fittings'].url,
+    imageAlt:
+      'White lead-free Astral uPVC cold water pipes stacked in labelled shop shelves alongside matching threaded pipe fittings',
     imagePosition: CATEGORY_IMAGES['Pipes & Pipe Fittings'].position,
     description:
       'Lead-free uPVC cold water distribution pipes and threaded fittings for building risers.',
@@ -214,6 +227,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     brand: 'Parryware',
     shortCategory: 'Sanitaryware',
     imageUrl: CATEGORY_IMAGES.Sanitaryware.url,
+    imageAlt:
+      'Glossy white ceramic countertop wash basin with chrome pillar tap installed on a granite ledge inside an apartment bathroom',
     imagePosition: CATEGORY_IMAGES.Sanitaryware.position,
     description:
       'Wall-hung, pedestal, and countertop ceramic wash basins suitable for homes and commercial washrooms.',
@@ -226,6 +241,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Sanitaryware',
     brand: 'Soncera',
     imageUrl: CATEGORY_IMAGES.Sanitaryware.url,
+    imageAlt:
+      'Clean white sanitaryware installation inside a daylight-lit Mumbai apartment washroom representing Soncera water closets',
     imagePosition: CATEGORY_IMAGES.Sanitaryware.position,
     description:
       'Floor-mounted and wall-hung water closets designed for durability and easy maintenance.',
@@ -236,6 +253,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Sanitaryware',
     brand: 'Parryware',
     imageUrl: CATEGORY_IMAGES.Sanitaryware.url,
+    imageAlt:
+      'Everyday apartment bathroom setup with white ceramic basin, granite shelf, wall mirror, and practical plumbing layout',
     imagePosition: CATEGORY_IMAGES.Sanitaryware.position,
     description:
       'Complete sanitaryware fixtures including urinals, cisterns, and washroom ceramics.',
@@ -247,6 +266,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     brand: 'Coto Bathware',
     shortCategory: 'Fittings',
     imageUrl: CATEGORY_IMAGES['Bathroom Fittings & Accessories'].url,
+    imageAlt:
+      'Installed polished chrome wall mixer faucet, pillar tap, and handheld shower head against beige bathroom tiles',
     imagePosition: CATEGORY_IMAGES['Bathroom Fittings & Accessories'].position,
     description:
       'Basin mixers, wall mixers, bib cocks, and angle valves with smooth quarter-turn operation.',
@@ -259,6 +280,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Bathroom Fittings & Accessories',
     brand: 'Wallsun',
     imageUrl: CATEGORY_IMAGES['Bathroom Fittings & Accessories'].url,
+    imageAlt:
+      'Chrome handheld shower mounted next to a wall mixer tap with braided steel hose inside a home bathroom',
     imagePosition: CATEGORY_IMAGES['Bathroom Fittings & Accessories'].position,
     description:
       'Overhead showers, health faucets, and concealed diverter fittings for residential bathrooms.',
@@ -269,6 +292,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Bathroom Fittings & Accessories',
     brand: 'Coto Bathware',
     imageUrl: CATEGORY_IMAGES['Bathroom Fittings & Accessories'].url,
+    imageAlt:
+      'Coordinated chrome bathroom taps and wall-mounted hardware arranged around a white ceramic wash basin',
     imagePosition: CATEGORY_IMAGES['Bathroom Fittings & Accessories'].position,
     description:
       'Towel rods, soap dishes, robe hooks, and corner shelves for coordinated bathroom installations.',
@@ -281,6 +306,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     displayBrand: 'Infrastructure',
     shortCategory: 'Drainage',
     imageUrl: CATEGORY_IMAGES['Drainage & Infrastructure Products'].url,
+    imageAlt:
+      'Large grey reinforced cement concrete RCC Hume pipes stacked next to heavy round cast-iron manhole covers at an outdoor supply yard',
     imagePosition: CATEGORY_IMAGES['Drainage & Infrastructure Products'].position,
     description:
       'Reinforced cement concrete pipes for storm water drainage, culverts, and civil infrastructure.',
@@ -294,6 +321,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Drainage & Infrastructure Products',
     brand: 'General Trade',
     imageUrl: CATEGORY_IMAGES['Drainage & Infrastructure Products'].url,
+    imageAlt:
+      'Round heavy-duty cast-iron sewer manhole covers resting on a wooden pallet beside stacked RCC drainage pipes',
     imagePosition: CATEGORY_IMAGES['Drainage & Infrastructure Products'].position,
     description:
       'Heavy-duty and medium-duty manhole covers for residential complexes, roads, and commercial sites.',
@@ -304,6 +333,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Drainage & Infrastructure Products',
     brand: 'General Trade',
     imageUrl: CATEGORY_IMAGES['Drainage & Infrastructure Products'].url,
+    imageAlt:
+      'Outdoor drainage supply yard stocking concrete pipes and heavy chamber covers for underground civil infrastructure work',
     imagePosition: CATEGORY_IMAGES['Drainage & Infrastructure Products'].position,
     description:
       'Glazed stoneware underground drainage pipes and precast RCC chamber covers.',
@@ -314,6 +345,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Kitchen Products',
     brand: 'Wallsun',
     imageUrl: CATEGORY_IMAGES['Kitchen Products'].url,
+    imageAlt:
+      'Brushed stainless steel double-bowl kitchen sink with drainboard and gooseneck faucet installed beside a sunlit apartment window',
     imagePosition: CATEGORY_IMAGES['Kitchen Products'].position,
     description:
       'Single-bowl and double-bowl stainless steel kitchen sinks with drainboard options.',
@@ -324,6 +357,8 @@ export const CATALOGUE_PRODUCTS: ProductItem[] = [
     category: 'Industrial & Plumbing Materials',
     brand: 'General Trade',
     imageUrl: CATEGORY_IMAGES['Industrial & Plumbing Materials'].url,
+    imageAlt:
+      'Threaded galvanised iron GI pipes, two solid brass gate valves, steel flanges, and rubber-lined clamps on a hardware shop counter',
     imagePosition: CATEGORY_IMAGES['Industrial & Plumbing Materials'].position,
     description:
       'Galvanised iron pipes, gate valves, flanges, clamps, and general site plumbing supplies.',

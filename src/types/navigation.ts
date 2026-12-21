@@ -1,6 +1,6 @@
-export type PageId = 'home' | 'about' | 'products' | 'enquiry';
+export type PageId = 'home' | 'about' | 'products' | 'blog' | 'enquiry' | 'not-found';
 
-export type NavSection = 'home' | 'about' | 'products' | 'brands' | 'contact';
+export type NavSection = 'home' | 'about' | 'products' | 'brands' | 'blog' | 'contact' | 'none';
 
 export interface EnquiryPrefill {
   product?: string;
@@ -12,6 +12,7 @@ export interface NavigationOptions {
   section?: string;
   category?: string;
   brand?: string;
+  blogSlug?: string;
   prefill?: EnquiryPrefill;
 }
 

@@ -113,7 +113,7 @@ export function CataloguePage({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onCategoryChange(category)}
-                    className={`inline-flex items-center px-4 py-2 rounded font-body text-label-lg whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue ${
+                    className={`inline-flex items-center px-3.5 py-2 min-h-[40px] rounded font-body text-label-lg sm:whitespace-nowrap text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue ${
                       isSelected
                         ? 'bg-light-primary-container text-light-on-primary-container border border-light-primary-container'
                         : 'border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low hover:border-light-primary'
@@ -138,7 +138,7 @@ export function CataloguePage({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onBrandChange(brand)}
-                    className={`inline-flex items-center px-3.5 py-1.5 rounded font-body text-label-md whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue ${
+                    className={`inline-flex items-center px-3.5 py-2 min-h-[40px] rounded font-body text-label-md whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue ${
                       isSelected
                         ? 'bg-accent-sky text-on-accent-sky border border-accent-blue font-semibold'
                         : 'border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'
@@ -180,7 +180,7 @@ export function CataloguePage({
                 >
                   <ProductMedia
                     src={item.imageUrl}
-                    alt={item.name}
+                    alt={item.imageAlt}
                     category={item.category}
                     objectPosition={item.imagePosition}
                   />

@@ -20,6 +20,7 @@ import {
   PRODUCT_CATEGORIES,
   type ProductItem,
 } from '../data/catalogue';
+import { BLOG_ARTICLES } from '../data/blog';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { ProductMedia } from '../components/ProductMedia';
 import type { NavigationOptions, PageId } from '../types/navigation';
@@ -215,7 +216,7 @@ export function HomePage({ onNavigate, onSelectProduct }: HomePageProps) {
               >
                 <ProductMedia
                   src={product.imageUrl}
-                  alt={product.name}
+                  alt={product.imageAlt}
                   category={product.category}
                   objectPosition={product.imagePosition}
                 />
@@ -428,6 +429,76 @@ export function HomePage({ onNavigate, onSelectProduct }: HomePageProps) {
                 </article>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* From Our Blog */}
+      <section className="bg-light-surface border-b border-light-outline-variant py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                From Our Blog
+              </h2>
+              <p className="text-body-md text-light-on-surface-variant max-w-prose">
+                Simple, practical guides to help you choose the right sanitaryware, plumbing
+                materials, and bathroom fittings without guesswork.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('blog')}
+              className="inline-flex items-center gap-1.5 text-label-lg text-accent-blue hover:text-light-primary transition-colors duration-150 shrink-0 whitespace-nowrap"
+            >
+              <span>View All Articles</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {BLOG_ARTICLES.map((article) => (
+              <article
+                key={article.slug}
+                className="group bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full transition-colors duration-150 hover:border-light-primary"
+              >
+                <button
+                  type="button"
+                  onClick={() => onNavigate('blog', { blogSlug: article.slug })}
+                  className="text-left flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-inset"
+                >
+                  <div className="aspect-[16/9] w-full bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                    <img
+                      src={article.imageUrl}
+                      alt={article.imageAlt}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-5 flex flex-col gap-2.5 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md text-light-on-surface-variant">
+                      <span className="text-accent-blue font-semibold">{article.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="font-headline text-title-md text-light-primary group-hover:text-accent-blue transition-colors text-balance">
+                      {article.title}
+                    </h3>
+                    <p className="text-body-md text-light-on-surface-variant flex-1">
+                      {article.excerpt}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 text-label-lg text-accent-blue pt-1">
+                      <span>Read Article</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                </button>
+              </article>
+            ))}
           </div>
         </div>
       </section>
